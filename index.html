@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نشوان وهيب الشيباني - Future Digital Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#020617', // Deep Slate
+                            primary: '#3b82f6', // Bright Blue
+                            secondary: '#10b981', // Emerald
+                            accent: '#a855f7' // Purple
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        glow: {
+                            '0%': { box_shadow: '0 0 5px #3b82f6, 0 0 10px #3b82f6' },
+                            '100%': { box_shadow: '0 0 20px #3b82f6, 0 0 30px #a855f7' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #020617; color: #f1f5f9; overflow-x: hidden; }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Moving Aurora Background */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(100px);
+        }
+        .blob { position: absolute; border-radius: 50%; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+        /* Neon Text Glow */
+        .text-glow {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+
+
+/* تحسين العرض في الهاتف */
+@media (max-width: 768px){
+
+.container{
+padding-left:16px !important;
+padding-right:16px !important;
+}
+
+/* تقليل العناوين الكبيرة */
+h2{
+font-size:2rem !important;
+line-height:1.4 !important;
+}
+
+h3{
+font-size:1.8rem !important;
+}
+
+/* تحسين الأزرار */
+a{
+font-size:14px;
+}
+
+/* جعل البطاقات مناسبة */
+.group{
+width:100%;
+}
+
+/* منع العناصر من الخروج خارج الشاشة */
+body{
+overflow-x:hidden;
+}
+
+}
+
+/* تحسين المسافات للموبايل */
+@media (max-width:640px){
+
+section{
+padding-top:70px !important;
+padding-bottom:70px !important;
+}
+
+}
+
+</style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="aurora-bg">
+        <div class="blob w-96 h-96 bg-brand-primary opacity-30 top-10 left-10 animate-blob"></div>
+        <div class="blob w-96 h-96 bg-brand-accent opacity-20 bottom-10 right-10 animate-blob animation-delay-2000"></div>
+        <div class="blob w-80 h-80 bg-brand-secondary opacity-20 top-1/2 left-1/3 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <header class="fixed top-0 left-0 w-full z-50 glass shadow-2xl">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-3 h-8 bg-brand-primary rounded-full animate-pulse"></div>
+                <h1 class="text-2xl font-black text-white tracking-tighter text-glow">
+                    نشوان الشيباني
+                </h1>
+            </div>
+            <div class="hidden md:flex items-center space-x-6 space-x-reverse text-sm font-semibold text-gray-300">
+                <a href="#home" class="hover:text-white hover:text-glow transition">الرئيسية</a>
+                <a href="#about" class="hover:text-white hover:text-glow transition">الرؤية</a>
+                <a href="#services" class="hover:text-white hover:text-glow transition">خدماتنا</a>
+                <a href="#portfolio" class="hover:text-white hover:text-glow transition">اعمالي</a>
+                <a href="#products" class="hover:text-white hover:text-glow transition">الترسانة الرقمية</a>
+                <a href="#contact" class="bg-brand-primary text-white px-5 py-2.5 rounded-full hover:bg-white hover:text-brand-dark transition transform hover:scale-105 shadow-lg">إطلاق مشروع</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-24 pb-12 px-6">
+        <div class="container mx-auto text-center">
+            <div class="inline-flex items-center gap-2 glass px-4 py-1 rounded-full text-xs text-brand-secondary mb-6 border border-brand-secondary/30">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-secondary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-secondary"></span>
+                </span>
+                متاح الآن للمشاريع الكبرى
+            </div>
+            <h2 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight text-white tracking-tighter text-glow">
+                نصنع المستقبل الرقمي<br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-primary via-brand-accent to-brand-secondary">
+                    بأكواد احترافية وحلول خيالية
+                </span>
+            </h2>
+            <p class="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto font-light leading-relaxed">
+                نشوان وهيب الشيباني - خبير برمجة، مصمم أنظمة، وصانع محتوى تقني. نحول الرؤى المعقدة إلى واجهات ذكية وتطبيقات قوية تفوق التوقعات.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="#products" class="bg-gradient-to-r from-brand-primary to-brand-accent text-white px-10 py-4 rounded-full font-bold text-lg transition transform hover:scale-105 hover:shadow-[0_0_30px_rgba(59,130,246,0.5)]">
+                    استكشف الترسانة
+                </a>
+                <a href="#contact" class="glass text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition border border-white/10 hover:border-white/20">
+                    تواصل مباشر
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 glass my-16 relative overflow-hidden">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center relative z-10">
+            <div>
+                <h3 class="text-4xl font-extrabold mb-8 text-white tracking-tight text-glow">جوهر القوة الرقمية</h3>
+                <div class="space-y-6 text-lg text-gray-300 leading-relaxed font-light">
+                    <p>أنا لست مجرد مبرمج، أنا **معمارى للحلول الرقمية**. أتخصص في بناء الأنظمة التفاعلية التي تدمج الكفاءة البرمجية مع تجربة المستخدم الخيالية.</p>
+                    <p>خبرتي تمتد من تطبيقات سطح المكتب المتخصصة (Desktop Apps) وصولاً إلى منصات الويب المعقدة وأدوات التسويق الذكية. نعتمد **الذكاء الاصطناعي** كعنصر أساسي لتعزيز الأداء والتشخيص.</p>
+                    <p class="border-r-4 border-brand-accent pr-4 text-brand-accent font-semibold">"كل كود نكتبه هو خطوة نحو تبسيط حياة المستخدم وتعظيم أرباح الأعمال."</p>
+                </div>
+            </div>
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-primary via-brand-accent to-brand-secondary rounded-2xl blur-lg opacity-30 group-hover:opacity-60 transition duration-1000"></div>
+                <div class="relative bg-brand-dark p-8 rounded-2xl border border-white/10 space-y-6">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                        <span class="text-sm font-bold text-gray-400">تأثير المحتوى التقني</span>
+                        <span class="text-xs bg-brand-secondary/10 text-brand-secondary px-3 py-1 rounded-full">+60K مشترك</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                            <span class="block text-4xl font-black text-brand-primary">50K+</span>
+                            <span class="text-sm text-gray-300">متابع يوتيوب</span>
+                        </div>
+                        <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                            <span class="block text-4xl font-black text-brand-accent">37K+</span>
+                            <span class="text-sm text-gray-300">متابع تيك توك</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 text-center">بناء الموثوقية من خلال مشاركة المعرفة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-24 px-6 relative">
+        <div class="container mx-auto">
+            <h3 class="text-4xl font-black text-center mb-10 text-white tracking-tighter text-glow">
+                الترسانة الرقمية: منتجات جاهزة للإطلاق
+            </h3>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+                
+                <div class="group relative">
+                    <div class="absolute -inset-0.5 bg-gradient-to-b from-brand-primary to-transparent rounded-3xl blur opacity-20 group-hover:opacity-50 transition"></div>
+                    <div class="relative bg-gray-900/80 rounded-3xl p-2 border border-gray-800 flex flex-col h-full hover:border-brand-primary/50 transition-all duration-300">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="p-3 bg-brand-primary/10 rounded-xl text-brand-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 11-3-3 3 3 0 013 3z" />
+                                </svg>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500 group-hover:text-brand-primary">v2.1 Pro</span>
+                        </div>
+                        <h4 class="text-1xl font-bold text-white mb-1 tracking-tight">تطبيق تخطيط السمع الذكي</h4>
+                        <p class="text-gray-400 text-[12px] mb-3 flex-grow leading-relaxed">
+                            نظام متكامل لأرشفة وتحليل نتائج فحص السمع، مع تصدير تقارير و كشف الضوضاءPDF احترافية. مدعوم بأدوات ذكية لتسهيل التشخيص.
+                        </p>
+                        <div class="flex items-center gap-2 mb-2 text-xs text-gray-600">
+                            <span class="bg-gray-800 px-1 py-1 rounded">Electron</span>
+                            <span class="bg-gray-800 px-1 py-1 rounded">React</span>
+                            <span class="bg-gray-800 px-1 py-1 rounded">AI Diagnosis</span>
+                        </div>
+<a href="downloads/hearing-app.rar" download class="w-full text-center bg-brand-primary/10 text-brand-primary py-3.5 rounded-xl font-bold hover:bg-brand-primary hover:text-white transition flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            تحميل التطبيق (1) (ZIP)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="group relative">
+                    <div class="absolute -inset-0.5 bg-gradient-to-b from-brand-secondary to-transparent rounded-3xl blur opacity-20 group-hover:opacity-50 transition"></div>
+                    <div class="relative bg-gray-900/80 rounded-3xl p-2 border border-gray-800 flex flex-col h-full hover:border-brand-secondary/50 transition-all duration-300">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="p-3 bg-brand-secondary/10 rounded-xl text-brand-secondary">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500 group-hover:text-brand-secondary">Impact Tools</span>
+                        </div>
+                        <h4 class="text-1xl font-bold text-white mb-1 tracking-tight">لوحة تحكم التسويق بالعمولة</h4>
+                        <p class="text-gray-400 text-[12px] mb-3 flex-grow leading-relaxed">
+                            أداة متطورة لتحليل الأداء، تتبع الروابط، وإدارة الـ Sub IDs باحترافية لتعظيم العائد من حملات Impact.
+                        </p>
+                        <div class="flex items-center gap-2 mb-2 text-xs text-gray-600">
+                            <span class="bg-gray-800 px-2 py-1 rounded">API Integration</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded">Data Viz</span>
+                        </div>
+                        <a href="downloads/Affiliate Marketing.rar" download class="w-full text-center bg-brand-secondary/10 text-brand-secondary py-3.5 rounded-xl font-bold hover:bg-brand-secondary hover:text-white transition flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            تحميل الأداة (ZIP)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="group relative">
+                    <div class="absolute -inset-0.5 bg-gradient-to-b from-brand-accent to-transparent rounded-3xl blur opacity-20 group-hover:opacity-50 transition"></div>
+                    <div class="relative bg-gray-900/80 rounded-3xl p-2 border border-gray-800 flex flex-col h-full hover:border-brand-accent/50 transition-all duration-300">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="p-3 bg-brand-accent/10 rounded-xl text-brand-accent">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                                </svg>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500 group-hover:text-brand-accent">Showcase</span>
+                        </div>
+                        <h4 class="text-1xl font-bold text-white mb-1 tracking-tight">معرض المواقع الإلكترونية</h4>
+                        <p class="text-gray-400 text-[12px] mb-3 flex-grow leading-relaxed">
+                            نمط لعرض المواقع التي قمنا بتصميمها وتطويرها، نركز على السرعة، Responsive Design، وتجربة المستخدم.
+                        </p>
+                        <div class="flex items-center gap-2 mb-2 text-xs text-gray-600">
+                            <span class="bg-gray-800 px-2 py-1 rounded">UI/UX</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded">Tailwind</span>
+                        </div>
+                        <a href="path/to/your/portfolio.pdf" download class="w-full text-center bg-brand-accent/10 text-brand-accent py-3.5 rounded-xl font-bold hover:bg-brand-accent hover:text-white transition flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.3)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            تحميل البروفايل (PDF)
+                        </a>
+                    </div>
+                </div>
+
+
+
+
+                <div class="group relative">
+                    <div class="absolute -inset-0.5 bg-gradient-to-b from-brand-secondary to-transparent rounded-3xl blur opacity-20 group-hover:opacity-50 transition"></div>
+                    <div class="relative bg-gray-900/80 rounded-3xl p-2 border border-gray-800 flex flex-col h-full hover:border-brand-secondary/50 transition-all duration-300">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="p-3 bg-brand-secondary/10 rounded-xl text-brand-secondary">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500 group-hover:text-brand-secondary">Royah star</span>
+                        </div>
+                        <h4 class="text-1xl font-bold text-white mb-1 tracking-tight">تطبيق فحص النظر الذكي</h4>
+                        <p class="text-gray-400 text-[12px] mb-3 flex-grow leading-relaxed">
+                            تطبيق نتائج فحص النظر المدعوم بتحليل الذكاء الاصطناعي الذي يعمل باجترافية.
+                        </p>
+                        <div class="flex items-center gap-2 mb-2 text-xs text-gray-600">
+                            <span class="bg-gray-800 px-2 py-1 rounded">Electron</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded">React</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded">AI Diagnosis</span>
+                        </div>
+                        <a href="downloads/royah star.rar" download class="w-full text-center bg-brand-secondary/10 text-brand-secondary py-3.5 rounded-xl font-bold hover:bg-brand-secondary hover:text-white transition flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            تحميل  تطبيق فحص النظر(ZIP)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="group relative">
+                    <div class="absolute -inset-0.5 bg-gradient-to-b from-brand-primary to-transparent rounded-3xl blur opacity-20 group-hover:opacity-50 transition"></div>
+                    <div class="relative bg-gray-900/80 rounded-3xl p-2 border border-gray-800 flex flex-col h-full hover:border-brand-primary/50 transition-all duration-300">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="p-3 bg-brand-primary/10 rounded-xl text-brand-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 11-3-3 3 3 0 013 3z" />
+                                </svg>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500 group-hover:text-brand-primary">v2.1 Pro</span>
+                        </div>
+                        <h4 class="text-1xl font-bold text-white mb-1 tracking-tight">تطبيق مكافح الفيروسات (درع الذكاء الرقمي)</h4>
+                        <p class="text-gray-400 text-[12px] mb-3 flex-grow leading-relaxed">
+                             احترافية. مدعوم بأدوات ذكية تطبيق مكافح الفيروسات المدعوم بالذكاء الاصطناعي.
+                        </p>
+                        <div class="flex items-center gap-2 mb-2 text-xs text-gray-600">
+                            <span class="bg-gray-800 px-2 py-1 rounded">Electron</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded">React</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded">AI Diagnosis</span>
+                        </div>
+<a href="downloads/scan.rar" download class="w-full text-center bg-brand-primary/10 text-brand-primary py-3.5 rounded-xl font-bold hover:bg-brand-primary hover:text-white transition flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            تحميل نسخة من المكافح (ZIP)
+                        </a>
+                    </div>
+                </div>
+                <div class="group relative">
+                    <div class="absolute -inset-0.5 bg-gradient-to-b from-brand-primary to-transparent rounded-3xl blur opacity-20 group-hover:opacity-50 transition"></div>
+                    <div class="relative bg-gray-900/80 rounded-3xl p-2 border border-gray-800 flex flex-col h-full hover:border-brand-primary/50 transition-all duration-300">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="p-3 bg-brand-primary/10 rounded-xl text-brand-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 11-3-3 3 3 0 013 3z" />
+                                </svg>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500 group-hover:text-brand-primary">v2.1 Pro</span>
+                        </div>
+                        <h4 class="text-1xl font-bold text-white mb-1 tracking-tight">(2)تطبيق تخطيط السمع الذكي </h4>
+                        <p class="text-gray-400 text-[12px] mb-3 flex-grow leading-relaxed">
+                             نظام متكامل لأرشفة وتحليل نتائج فحص السمع، مع تصدير تقارير و كشف الضوضاءPDF احترافية. مدعوم بأدوات ذكية لتسهيل التشخيص.
+                        </p>
+                        <div class="flex items-center gap-2 mb-2 text-xs text-gray-600">
+                            <span class="bg-gray-800 px-2 py-1 rounded">Electron</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded">React</span>
+                            <span class="bg-gray-800 px-2 py-1 rounded">AI Diagnosis</span>
+                        </div>
+<a href="downloads/dist_audio.rar" download class="w-full text-center bg-brand-primary/10 text-brand-primary py-3.5 rounded-xl font-bold hover:bg-brand-primary hover:text-white transition flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            تحميل التطبيق (ZIP)
+                        </a>
+                    </div>
+                </div>
+
+
+
+
+
+            </div>
+        </div>
+    </section>
+
+<section id="portfolio" class="py-24 px-6 bg-slate-950/50 backdrop-blur-sm">
+    <div class="container mx-auto">
+        
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div class="reveal">
+                <h3 class="text-xs font-bold text-blue-500 tracking-[0.3em] mb-2">MY ARSENAL</h3>
+                <h2 class="text-4xl md:text-5xl font-black text-white">معرض الأعمال والابتكارات</h2>
+            </div>
+            
+            <div class="flex flex-wrap gap-3 reveal" style="transition-delay: 200ms;">
+                <button onclick="filterWorks('all')" class="px-6 py-2 rounded-full border border-white/10 hover:bg-white/10 transition active-btn" id="btn-all">الكل</button>
+                <button onclick="filterWorks('web')" class="px-6 py-2 rounded-full border border-white/10 hover:bg-white/10 transition" id="btn-web">مواقع</button>
+                <button onclick="filterWorks('app')" class="px-6 py-2 rounded-full border border-white/10 hover:bg-white/10 transition" id="btn-app">تطبيقات</button>
+                <button onclick="filterWorks('marketing')" class="px-6 py-2 rounded-full border border-white/10 hover:bg-white/10 transition" id="btn-marketing">تسويق</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+            
+            <div class="work-item app reveal glass-card group overflow-hidden rounded-3xl border border-white/5">
+                <div class="h-52 bg-gradient-to-br from-blue-900 to-indigo-900 flex items-center justify-center relative">
+                    <span class="text-6xl group-hover:scale-110 transition duration-500">🎧</span>
+                    <div class="absolute inset-0 bg-blue-600/20 opacity-0 group-hover:opacity-100 transition"></div>
+                </div>
+                <div class="p-8">
+                    <span class="text-blue-400 text-xs font-bold uppercase tracking-widest">Desktop Application</span>
+                    <h4 class="text-xl font-bold mt-2 mb-4">تطبيق تخطيط السمع الذكي</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6 italic">نظام متكامل لإدارة العيادات وأرشفة الفحوصات الطبية.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="text-xs bg-white text-black px-4 py-2 rounded-lg font-bold hover:bg-blue-500 hover:text-white transition">تحميل</a>
+                        <a href="https://wa.me/967776458925?text=أريد تفعيل تطبيق السمع" class="text-xs border border-white/10 px-4 py-2 rounded-lg hover:bg-white/5 transition">طلب ترخيص</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-item web reveal glass-card group overflow-hidden rounded-3xl border border-white/5">
+                <div class="h-52 bg-gradient-to-br from-purple-900 to-pink-900 flex items-center justify-center">
+                    <span class="text-6xl group-hover:rotate-12 transition duration-500">🌐</span>
+                </div>
+                <div class="p-8">
+                    <span class="text-purple-400 text-xs font-bold uppercase tracking-widest">Web Development</span>
+                    <h4 class="text-xl font-bold mt-2 mb-4">موقع Vision Star Optical</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">موقع تعريفي ونظام إدارة حجوزات لمركز البصريات والسمع.</p>
+                    <a href="https://royah-star.netlify.app/" class="inline-flex items-center text-sm text-white hover:text-purple-400 transition gap-2">
+                        معاينة الموقع <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="work-item marketing reveal glass-card group overflow-hidden rounded-3xl border border-white/5">
+                <div class="h-52 bg-gradient-to-br from-emerald-900 to-teal-900 flex items-center justify-center">
+                    <span class="text-6xl group-hover:scale-90 transition duration-500">📊</span>
+                </div>
+                <div class="p-8">
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest">Marketing Tools</span>
+                    <h4 class="text-xl font-bold mt-2 mb-4">نظام تتبع الـ Affiliate</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">لوحة تحكم ذكية لربط API منصة Impact وإدارة عمولات الروابط.</p>
+                    <a href="https://wa.me/967776458925?text=استفسار عن لوحة التسويق" class="block text-center border border-emerald-500/30 py-2 rounded-xl text-emerald-400 hover:bg-emerald-500 hover:text-white transition">استشارة تقنية</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+function filterWorks(category) {
+    const items = document.querySelectorAll('.work-item');
+    const buttons = document.querySelectorAll('#portfolio button');
+    
+    // تغيير شكل الأزرار
+    buttons.forEach(btn => btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600'));
+    document.getElementById('btn-' + category).classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+
+    items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+            item.style.display = 'block';
+            setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 10);
+        } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.8)';
+            setTimeout(() => { item.style.display = 'none'; }, 300);
+        }
+    });
+}
+</script>
+
+<style>
+    .active-btn { background-color: #2563eb; color: white; border-color: #2563eb; }
+    .work-item { transition: all 0.4s ease-in-out; }
+</style>
+
+<script>
+function filterWorks(category) {
+    const items = document.querySelectorAll('.work-item');
+    const buttons = document.querySelectorAll('#portfolio button');
+    
+    // تغيير شكل الأزرار
+    buttons.forEach(btn => btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600'));
+    document.getElementById('btn-' + category).classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+
+    items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+            item.style.display = 'block';
+            setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 10);
+        } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.8)';
+            setTimeout(() => { item.style.display = 'none'; }, 300);
+        }
+    });
+}
+</script>
+
+<style>
+    .active-btn { background-color: #2563eb; color: white; border-color: #2563eb; }
+    .work-item { transition: all 0.4s ease-in-out; }
+</style>
+
+
+
+<section id="services" class="py-24 px-6 relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full bg-blue-600/5 -skew-y-3 origin-top-left -z-10"></div>
+    
+    <div class="container mx-auto">
+        <div class="text-center mb-20 reveal">
+            <h3 class="text-blue-500 font-bold tracking-[0.4em] text-xs mb-4 uppercase">Expertise</h3>
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6">الخدمات والحلول الرقمية</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto font-light">نقدم حلولاً برمجية متكاملة تجمع بين السرعة، الجمال، والكفاءة البرمجية العالية.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="reveal glass-card p-8 rounded-3xl border border-white/5 hover:border-blue-500/50 transition-all duration-500 group">
+                <div class="w-16 h-16 bg-blue-600/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">💻</div>
+                <h4 class="text-xl font-bold mb-4 text-white">تصميم مواقع الويب</h4>
+                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                    بناء مواقع ويب احترافية وسريعة جداً، متجاوبة مع جميع الشاشات (الهواتف، الأجهزة اللوحية، والحاسوب) باستخدام أحدث التقنيات.
+                </p>
+            </div>
+
+            <div class="reveal glass-card p-8 rounded-3xl border border-white/5 hover:border-blue-500/50 transition-all duration-500 group" style="transition-delay: 100ms;">
+                <div class="w-16 h-16 bg-purple-600/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">🖥</div>
+                <h4 class="text-xl font-bold mb-4 text-white">تطوير تطبيقات سطح المكتب</h4>
+                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                    إنشاء تطبيقات سطح مكتب (Windows/Mac) قوية لإدارة الأعمال والأنظمة الداخلية للشركات باستخدام Electron و React.
+                </p>
+            </div>
+
+            <div class="reveal glass-card p-8 rounded-3xl border border-white/5 hover:border-blue-500/50 transition-all duration-500 group" style="transition-delay: 200ms;">
+                <div class="w-16 h-16 bg-emerald-600/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">🌐</div>
+                <h4 class="text-xl font-bold mb-4 text-white">تصميم المواقع الشخصية</h4>
+                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                    بناء هويتك الرقمية عبر مواقع شخصية (Portfolio) تعرض أعمالك وخدماتك بأسلوب سينمائي يجذب العملاء.
+                </p>
+            </div>
+
+            <div class="reveal glass-card p-8 rounded-3xl border border-white/5 hover:border-blue-500/50 transition-all duration-500 group" style="transition-delay: 300ms;">
+                <div class="w-16 h-16 bg-amber-600/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">📊</div>
+                <h4 class="text-xl font-bold mb-4 text-white">أنظمة التسويق بالعمولة</h4>
+                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                    بناء لوحات تحكم متطورة لإدارة المسوقين، تتبع الروابط، وحساب العمولات بدقة واحترافية عالية.
+                </p>
+            </div>
+
+            <div class="reveal glass-card p-8 rounded-3xl border border-white/5 hover:border-blue-500/50 transition-all duration-500 group" style="transition-delay: 400ms;">
+                <div class="w-16 h-16 bg-red-600/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">⚙️</div>
+                <h4 class="text-xl font-bold mb-4 text-white">تطوير الأنظمة الرقمية</h4>
+                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                    حلول برمجية مخصصة (Custom ERP/CRM) تناسب احتياجات مشروعك بدقة، لتنظيم البيانات وتحسين كفاءة العمل.
+                </p>
+            </div>
+
+            <div class="reveal glass-card p-8 rounded-3xl border border-white/5 hover:border-blue-500/50 transition-all duration-500 group" style="transition-delay: 500ms;">
+                <div class="w-16 h-16 bg-cyan-600/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">🚀</div>
+                <h4 class="text-xl font-bold mb-4 text-white">استشارات تقنية</h4>
+                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                    نضع خبرتنا بين يديك لمساعدتك في اختيار أفضل التقنيات والمنصات لمشروعك القادم لضمان النجاح التقني.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <section id="contact" class="py-32 container mx-auto px-6 relative overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-brand-primary opacity-10 rounded-full blur-3xl"></div>
+        <div class="glass p-12 rounded-3xl border border-white/5 relative z-10 text-center max-w-4xl mx-auto">
+            <h3 class="text-4xl md:text-5xl font-black mb-6 text-white tracking-tighter text-glow">
+                جاهز لتحويل فكرتك إلى واقع خيالي؟
+            </h3>
+            <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto font-light">
+                سواء كنت بحاجة إلى تطبيق سطح مكتب مخصص، نظام تسويق ذكي، أو موقع إلكتروني احترافي، أنا هنا لخدمتك. تواصل معي مباشرة لإطلاق مشروعك.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-6 items-center">
+                
+                <div class="group w-full md:w-auto">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-brand-secondary to-green-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition"></div>
+                    <div class="relative bg-gray-900 p-6 rounded-2xl border border-gray-800 flex items-center gap-4 text-right">
+                        <div class="p-3 bg-brand-secondary/10 rounded-full text-brand-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">واتساب / اتصال</p>
+                            <a href="https://wa.me/967776458925?text=استفسار عن لوحة التسويق" class="text-xl font-bold text-white font-mono tracking-wide">776458925</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group w-full md:w-auto">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-brand-primary to-blue-700 rounded-2xl blur opacity-20 group-hover:opacity-40 transition"></div>
+                    <div class="relative bg-gray-900 p-6 rounded-2xl border border-gray-800 flex items-center gap-4 text-right">
+                        <div class="p-3 bg-brand-primary/10 rounded-full text-brand-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">رقم التواصل الثانوي</p>
+                            <p class="text-xl font-bold text-white font-mono tracking-wide">733351752</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="glass border-t border-white/5 py-10 px-6 mt-10">
+        <div class="container mx-auto text-center">
+            <p class="text-sm text-gray-500">&copy; 2026 جميع الحقوق محفوظة - نشوان وهيب الشيباني.</p>
+            <p class="text-xs text-gray-600 mt-2">تصميم وبرمجة بأعلى معايير الجودة الرقمية.</p>
+        </div>
+    </footer>
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+const nav = document.querySelector("nav");
+const menu = nav.querySelector("div.hidden.md\\:flex");
+
+const btn = document.createElement("button");
+btn.innerHTML = "☰";
+btn.className = "text-white text-2xl md:hidden";
+
+nav.appendChild(btn);
+
+btn.onclick = function(){
+
+menu.classList.toggle("hidden");
+
+}
+
+});
+
+</script>
+<script>
+
+function fixMobileGrid(){
+
+if(window.innerWidth < 768){
+
+document.querySelectorAll(".grid").forEach(grid=>{
+
+grid.classList.remove("lg:grid-cols-5");
+grid.classList.add("grid-cols-1","sm:grid-cols-2");
+
+});
+
+}
+
+}
+
+fixMobileGrid();
+
+window.addEventListener("resize",fixMobileGrid);
+
+</script>
+
+</body>
+</html>
